@@ -1,0 +1,10 @@
+Keyboard
+15 29.99
+Mouse
+20 14.99
+Monitor
+8 149.99
+USB Cable
+35 5.99
+Headphones
+12 39.99
