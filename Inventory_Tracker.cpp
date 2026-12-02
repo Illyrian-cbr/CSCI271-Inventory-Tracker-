@@ -2,7 +2,7 @@
 // Team: Google founders
 // Members: Eris Vokshi, Ammar Ahmad, Robert Lopez, Steven Jimenez
 // Date: December 2, 2026
-// AI assistance: Claude assisted in integrating each member's individual submission into 1 program,
+// AI assistance: ChatGPT & Claude assisted in integrating each member's individual submission into 1 program,
 // and aided in debugging.
 
 #include <iostream>
