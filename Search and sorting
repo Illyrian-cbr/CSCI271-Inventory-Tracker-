@@ -1,0 +1,85 @@
+// ROBERT LOPEZ - LINEAR SEARCH AND SORTING FUNCTIONS
+
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+// Swaps an entire inventory record using pointers
+void swapRecords(vector<string>& names, int i, int j,
+                 vector<int>& qty, vector<double>& prices) {
+
+    // Swap names using a pointer
+    string* nameptr = &names[i];
+    string tempName = *nameptr;
+    *nameptr = names[j];
+    names[j] = tempName;
+
+    // Swap quantities using a pointer
+    int* qtyPtr = &qty[i];
+    int tempQty = *qtyPtr;
+    *qtyPtr = qty[j];
+    qty[j] = tempQty;
+
+    // Swap prices using a pointer
+    double* pricePtr = &prices[i];
+    double tempPrice = *pricePtr;
+    *pricePtr = prices[j];
+    prices[j] = tempPrice;
+}
+
+// Linear search for an item by name
+int findByName(const vector<string>& names, string target) {
+
+    for (int i = 0; i < names.size(); i++) {
+        if (names[i] == target) {
+            return i;
+        }
+    }
+
+    return -1; // Item was not found
+}
+
+// Bubble sort by quantity
+void sortByQuantity(vector<string>& names,
+                    vector<int>& qty,
+                    vector<double>& prices) {
+
+    for (int i = 0; i < qty.size() - 1; i++) {
+        for (int j = 0; j < qty.size() - i - 1; j++) {
+
+            if (qty[j] > qty[j + 1]) {
+                swapRecords(names, j, j + 1, qty, prices);
+            }
+        }
+    }
+}
+
+// Bubble sort by price
+void sortByPrice(vector<string>& names,
+                 vector<int>& qty,
+                 vector<double>& prices) {
+
+    for (int i = 0; i < prices.size() - 1; i++) {
+        for (int j = 0; j < prices.size() - i - 1; j++) {
+
+            if (prices[j] > prices[j + 1]) {
+                swapRecords(names, j, j + 1, qty, prices);
+            }
+        }
+    }
+}
+
+// could be useful but idk if its for my part.
+void displayInventory(vector<string>& names,
+                      vector<int>& qty,
+                      vector<double>& prices) {
+
+    cout << "\n--- INVENTORY ---\n";
+
+    for (int i = 0; i < names.size(); i++) {
+        cout << names[i]
+             << " | Quantity: " << qty[i]
+             << " | Price: $" << prices[i] << endl;
+    }
+}
