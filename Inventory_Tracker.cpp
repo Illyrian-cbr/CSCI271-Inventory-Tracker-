@@ -387,214 +387,231 @@ bool saveToFile(const string& file,
 // AMMAR - Menu, input validation, display and deletion
 // ---------------------------------------------------
 
-// Displays the seven options specified in Milestone 2.
 void showMenu() {
-    cout << "\n===== Inventory Tracker =====" << endl;
-    cout << "1. Add Item" << endl;
-    cout << "2. Display All Items" << endl;
-    cout << "3. Search by Name" << endl;
-    cout << "4. Update/Delete Item" << endl;
-    cout << "5. Sort Inventory" << endl;
-    cout << "6. Show Statistics" << endl;
-    cout << "7. Exit" << endl;
-    cout << "Enter choice: ";
+	cout << "\n===== Inventory Tracker =====" << endl; 
+	cout << "1. Add Item" << endl;                     
+	cout << "2. Display All Items" << endl;            
+	cout << "3. Search by Name" << endl;               
+	cout << "4. Update/Delete Item" << endl;           
+	cout << "5. Sort Inventory" << endl;               
+	cout << "6. Show Statistics" << endl;              
+	cout << "7. Exit" << endl;                         
+	cout << "Enter choice: ";                          
 }
 
-// Re-prompts until one whole number in the given range is entered.
-// getline removes leftover characters so the next input starts on a new line.
-// Returns -1 if input ends; all valid ranges here are nonnegative.
+// Gets a whole number within the allowed range.
 int readValidInt(int min, int max) {
-    int number;
-    string remaining;
+	int number;                 // Stores the number entered.
+	string remaining;           // Stores anything left on the input line.
 
-    while (true) {
-        // Do not skip over an empty input line.
-        while (cin.peek() == ' ' || cin.peek() == '\t') {
-            cin.ignore();
-        }
-        if (cin.peek() == '\n' || cin.peek() == '\r') {
-            getline(cin, remaining);
-        }
-        else {
-            cin >> number;
+	while (true) {              // Keeps asking until valid input is entered.
+		cin >> number;          // Gets a number from the user.
 
-            if (cin.fail()) {
-                if (cin.eof()) {
-                    return -1;
-                }
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            }
-            else {
-                // Reject extra characters after the number, such as 5abc or 2.5.
-                getline(cin, remaining);
-                bool valid = true;
-                for (int i = 0; i < static_cast<int>(remaining.length()); i++) {
-                    if (!isspace(static_cast<unsigned char>(remaining[i]))) {
-                        valid = false;
-                    }
-                }
-                if (valid && number >= min && number <= max) {
-                    return number;
-                }
-            }
-        }
+		if (cin.fail()) {       // Checks if the input was invalid.
+			if (cin.eof()) {    // Checks if input has ended.
+				return -1;      // Returns -1 if there is no more input.
+			}
 
-        cout << "Invalid input. Enter a whole number from " << min
-             << " to " << max << ": ";
-    }
+			cin.clear();        // Clears the input error.
+			cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Removes invalid input.
+		}
+		else {
+			getline(cin, remaining);                        // Gets anything left on the line.
+
+			bool valid = true;                              // Assumes the remaining input is valid.
+
+			for (int i = 0; i < remaining.length(); i++) {  // Checks each leftover character.
+				if (remaining[i] != ' ' && remaining[i] != '\t' &&
+				        remaining[i] != '\r') {             // Checks for extra characters.
+					valid = false;                          // Marks the input as invalid.
+				}
+			}
+
+			if (valid) {                                    // Checks if there are no extra characters.
+				if (number >= min) {                        // Checks the minimum allowed number.
+					if (number <= max) {                    // Checks the maximum allowed number.
+						return number;                      // Returns the valid number.
+					}
+				}
+			}
+		}
+
+		cout << "Invalid input. Enter a whole number from "
+		     << min << " to " << max << ": ";               // Asks again if input is invalid.
+	}
 }
 
-// Re-prompts for a nonnegative price within the allowed range.
+// Gets a price within the allowed range.
 double readValidPrice() {
-    double price;
-    string remaining;
+	double price;                      // Stores the price entered.
+	string remaining;                  // Stores anything left on the input line.
 
-    while (true) {
-        while (cin.peek() == ' ' || cin.peek() == '\t') {
-            cin.ignore();
-        }
-        if (cin.peek() == '\n' || cin.peek() == '\r') {
-            getline(cin, remaining);
-        }
-        else {
-            cin >> price;
+	while (true) {                     // Keeps asking until a valid price is entered.
+		cin >> price;                  // Gets the price from the user.
 
-            if (cin.fail()) {
-                if (cin.eof()) {
-                    return -1;
-                }
-                cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            }
-            else {
-                getline(cin, remaining);
-                bool valid = true;
-                for (int i = 0; i < static_cast<int>(remaining.length()); i++) {
-                    if (!isspace(static_cast<unsigned char>(remaining[i]))) {
-                        valid = false;
-                    }
-                }
-                if (valid && price >= 0 && price <= MAX_PRICE) {
-                    return price;
-                }
-            }
-        }
+		if (cin.fail()) {              // Checks if the input was invalid.
+			if (cin.eof()) {           // Checks if input has ended.
+				return -1;             // Returns -1 if there is no more input.
+			}
 
-        cout << "Invalid price. Enter a number from 0 to "
-             << MAX_PRICE << ": ";
-    }
+			cin.clear();               // Clears the input error.
+			cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Removes invalid input.
+		}
+		else {
+			getline(cin, remaining);   // Gets anything left on the line.
+
+			bool valid = true;         // Assumes the remaining input is valid.
+
+			for (int i = 0; i < remaining.length(); i++) {  // Checks each leftover character.
+				if (remaining[i] != ' ' && remaining[i] != '\t' &&
+				        remaining[i] != '\r') {             // Checks for extra characters.
+					valid = false;                          // Marks the input as invalid.
+				}
+			}
+
+			if (valid) {                                   // Checks if there are no extra characters.
+				if (price >= 0) {                          // Makes sure the price is not negative.
+					if (price <= MAX_PRICE) {              // Makes sure the price is not too high.
+						return price;                      // Returns the valid price.
+					}
+				}
+			}
+		}
+
+		cout << "Invalid price. Enter a number from 0 to "
+		     << MAX_PRICE << ": ";          // Asks again if the price is invalid.
+	}
 }
 
-// Prints the three parallel vectors in aligned columns.
+// Displays all inventory items.
 void displayItems(const vector<string>& names,
                   const vector<int>& qty,
                   const vector<double>& prices) {
-    if (names.empty()) {
-        cout << "No inventory items." << endl;
-        return;
-    }
 
-    int nameWidth = 20;
-    for (int i = 0; i < static_cast<int>(names.size()); i++) {
-        if (static_cast<int>(names[i].length()) + 2 > nameWidth) {
-            nameWidth = static_cast<int>(names[i].length()) + 2;
-        }
-    }
+	if (names.empty()) {                       // Checks if the inventory is empty.
+		cout << "No inventory items." << endl; // Displays a message.
+		return;                                // Stops the function.
+	}
 
-    // Add spaces so the columns line up, even with different name lengths.
-    cout << "\nItem Name" << string(nameWidth - 9, ' ')
-         << "Quantity    Price ($)" << endl;
+	cout << "\nItem Name\tQuantity\tPrice ($)" << endl; // Prints the column headings.
 
-    for (int i = 0; i < static_cast<int>(names.size()); i++) {
-        cout << names[i] << string(nameWidth - names[i].length(), ' ')
-             << qty[i] << string(12 - to_string(qty[i]).length(), ' ')
-             << "$" << prices[i] << endl;
-    }
+	for (int i = 0; i < names.size(); i++) { // Goes through every inventory item.
+		cout << names[i] << "\t\t"           // Prints the item name.
+		     << qty[i] << "\t\t"             // Prints the item quantity.
+		     << prices[i] << endl;           // Prints the item price.
+	}
 }
 
-// Finds an item, shifts all three vectors together and removes the last entries.
+// Finds an item and removes it from all three vectors.
 void deleteItem(vector<string>& names,
                 vector<int>& qty,
                 vector<double>& prices) {
-    if (names.empty()) {
-        cout << "No inventory items." << endl;
-        return;
-    }
 
-    string target;
-    cout << "Enter item name to delete: ";
-    if (!getline(cin, target)) {
-        return;
-    }
+	if (names.empty()) {                    // Checks if there are no items.
+		cout << "No inventory items." << endl; // Displays a message.
+		return;                            // Stops the function.
+	}
 
-    int index = findByName(names, target);
+	string target; // Stores the name of the item to delete.
 
-    if (index == -1) {
-        cout << "Item not found." << endl;
-        return;
-    }
+	cout << "Enter item name to delete: "; // Asks which item to delete.
+	if (!getline(cin, target)) {           // Gets the item name.
+		return;
+	}
 
-    for (int i = index; i < static_cast<int>(names.size()) - 1; i++) {
-        names[i] = names[i + 1];
-        qty[i] = qty[i + 1];
-        prices[i] = prices[i + 1];
-    }
+	// Find the item using Robert's search function.
+	int index = findByName(names, target); // Gets the item's position.
 
-    names.pop_back();
-    qty.pop_back();
-    prices.pop_back();
+	if (index == -1) {                     // Checks if the item was not found.
+		cout << "Item not found." << endl; // Displays an error message.
+		return;                            // Stops the function.
+	}
 
-    cout << "Item deleted successfully." << endl;
+	// Move the remaining items forward.
+	for (int i = index; i < names.size() - 1; i++) {    // Goes through items after the deleted item.
+		names[i] = names[i + 1];                        // Moves the next name forward.
+		qty[i] = qty[i + 1];                            // Moves the next quantity forward.
+		prices[i] = prices[i + 1];                      // Moves the next price forward.
+	}
+
+	// Remove the last entry from each vector.
+	names.pop_back();       // Removes the last name.
+	qty.pop_back();         // Removes the last quantity.
+	prices.pop_back();      // Removes the last price.
+
+	cout << "Item deleted successfully." << endl; // Confirms the deletion.
 }
 
 
-// Main menu integration (assembled from the team's Milestone 2 design).
-// Creates the three planned vectors and connects every menu option.
-int main() {
-    vector<string> itemNames;
-    vector<int> quantities;
-    vector<double> prices;
-    const string filename = "inventory.txt";
+// ---------------------------------------------------// ---------------------------------------------------
+// ---------------------------------------------------// ---------------------------------------------------
+// ---------------------------------------------------// ---------------------------------------------------
 
+
+
+// Main menu integration (assembled from the team's Milestone 2 design).
+// Connects all team members' functions.
+int main() {
+    vector<string> itemNames; 
+    vector<int> quantities;   
+    vector<double> prices;    
+
+    // STEVEN - Sets the inventory file name and loads saved inventory.
+    const string filename = "inventory.txt";
     loadFromFile(filename, itemNames, quantities, prices);
 
-    while (true) {
-        showMenu();
-        int choice = readValidInt(1, 7);
+    // AMMAR - Runs the menu until the user exits.
+    while (true) {                       // Repeats the menu continuously.
+        showMenu();                      // Displays the menu options.
+        int choice = readValidInt(1, 7); // Gets a valid menu choice from 1 to 7.
 
+        // ERIS - Adds a new inventory item.
         if (choice == 1) {
             addItem(itemNames, quantities, prices);
         }
-        else if (choice == 2) {
-            displayItems(itemNames, quantities, prices);
+
+        // AMMAR - Displays all inventory items.
+        else if (choice == 2) {                              // Checks if the user selected display items.
+            displayItems(itemNames, quantities, prices);     // Calls the displayItems function.
         }
+
+        // ROBERT - Searches for an item using linear search.
         else if (choice == 3) {
             string target;
-            do {
-                cout << "Enter item name to search: ";
-                if (!getline(cin, target)) {
-                    break;
-                }
-                if (target.find_first_not_of(" \t\r\n\v\f") == string::npos) {
-                    cout << "Invalid item name!" << endl;
-                }
-            } while (target.find_first_not_of(" \t\r\n\v\f") == string::npos);
 
-            if (cin) {
-                int index = findByName(itemNames, target);
-                if (index == -1) {
-                    cout << "Item not found." << endl;
+            cout << "Enter item name to search: ";
+
+            // AMMAR - Gets and validates the item name.
+            do {
+                if (!getline(cin, target)) {    // Reads the item name and checks if input ended.
+                    break;                      // Stops searching if input ended.
+                }
+
+                if (target.find_first_not_of(" \t\r\n\v\f") == string::npos) {  // Checks if the name is empty or only spaces.
+                    cout << "Invalid item name!" << endl;                       // Asks the user to enter a valid name.
+                }
+
+            } while (target.find_first_not_of(" \t\r\n\v\f") == string::npos);  // Repeats until a valid name is entered.
+
+            if (cin) {                                      // Checks if input is still working.
+                int index = findByName(itemNames, target);  // Searches for the item and stores its index.
+
+                
+                if (index == -1) {                          // Checks if the item was not found.
+                    cout << "Item not found." << endl;      // Tells the user the item does not exist.
                 }
                 else {
                     cout << "Item found at index " << index
-                         << " (position " << index + 1 << ")." << endl;
+                         << " (position " << index + 1 << ")." << endl; // Displays the item's location in the inventory.
                 }
             }
         }
+
+        // ERIS - Handles updating items
         else if (choice == 4) {
-            cout << "1. Update Item\n2. Delete Item\nEnter choice: ";
-            int action = readValidInt(1, 2);
+            cout << "1. Update Item\n2. Delete Item\nEnter choice: "; 
+            int action = readValidInt(1, 2); 
+
             if (action == 1) {
                 updateItem(itemNames, quantities, prices);
             }
@@ -602,30 +619,39 @@ int main() {
                 deleteItem(itemNames, quantities, prices);
             }
         }
+
+        // ROBERT - Sorts inventory using bubble sort.
         else if (choice == 5) {
-            if (itemNames.empty()) {
-                cout << "No inventory items." << endl;
+            if (itemNames.empty()) { 
+                cout << "No inventory items." << endl; 
             }
             else {
-                cout << "1. Ascending\n2. Descending\nEnter sort order: ";
+                cout << "1. Ascending\n2. Descending\nEnter sort order: "; 
                 int order = readValidInt(1, 2);
+
                 if (order == 1 || order == 2) {
                     sortByQuantity(itemNames, quantities, prices, order == 1);
                 }
             }
         }
+
+        // STEVEN - Displays inventory statistics.
         else if (choice == 6) {
             showStatistics(quantities);
         }
+
+        // STEVEN - Saves inventory before closing.
         else if (choice == 7 || choice == -1) {
-            // Save on exit. A failed save returns to the menu for a retry.
-            if (saveToFile(filename, itemNames, quantities, prices)) {
+
+            if (saveToFile(filename, itemNames, quantities, prices)) { 
                 return 0;
             }
+
             if (choice == -1) {
                 return 1;
             }
-            cout << "Save failed. Return to the menu to retry." << endl;
+
+            cout << "Save failed. Return to the menu to retry." << endl; 
         }
     }
 }
