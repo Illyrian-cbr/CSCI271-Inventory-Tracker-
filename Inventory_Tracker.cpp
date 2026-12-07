@@ -408,10 +408,6 @@ int readValidInt(int min, int max) {
 		cin >> number;          // Gets a number from the user.
 
 		if (cin.fail()) {       // Checks if the input was invalid.
-			if (cin.eof()) {    // Checks if input has ended.
-				return -1;      // Returns -1 if there is no more input.
-			}
-
 			cin.clear();        // Clears the input error.
 			cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Removes invalid input.
 		}
@@ -441,6 +437,7 @@ int readValidInt(int min, int max) {
 	}
 }
 
+
 // Gets a price within the allowed range.
 double readValidPrice() {
 	double price;                      // Stores the price entered.
@@ -450,22 +447,18 @@ double readValidPrice() {
 		cin >> price;                  // Gets the price from the user.
 
 		if (cin.fail()) {              // Checks if the input was invalid.
-			if (cin.eof()) {           // Checks if input has ended.
-				return -1;             // Returns -1 if there is no more input.
-			}
-
 			cin.clear();               // Clears the input error.
 			cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Removes invalid input.
 		}
 		else {
-			getline(cin, remaining);   // Gets anything left on the line.
+			getline(cin, remaining);                             // Gets anything left on the line.
 
-			bool valid = true;         // Assumes the remaining input is valid.
+			bool valid = true;                                   // Assumes the remaining input is valid.
 
-			for (int i = 0; i < remaining.length(); i++) {  // Checks each leftover character.
+			for (int i = 0; i < remaining.length(); i++) {       // Checks each leftover character.
 				if (remaining[i] != ' ' && remaining[i] != '\t' &&
-				        remaining[i] != '\r') {             // Checks for extra characters.
-					valid = false;                          // Marks the input as invalid.
+				        remaining[i] != '\r') {                  // Checks for extra characters.
+					valid = false;                               // Marks the input as invalid.
 				}
 			}
 
@@ -549,106 +542,106 @@ void deleteItem(vector<string>& names,
 // Main menu integration (assembled from the team's Milestone 2 design).
 // Connects all team members' functions.
 int main() {
-    vector<string> itemNames; 
-    vector<int> quantities;   
-    vector<double> prices;    
+	vector<string> itemNames;
+	vector<int> quantities;
+	vector<double> prices;
 
-    // STEVEN - Sets the inventory file name and loads saved inventory.
-    const string filename = "inventory.txt";
-    loadFromFile(filename, itemNames, quantities, prices);
+	// STEVEN - Sets the inventory file name and loads saved inventory.
+	const string filename = "inventory.txt";
+	loadFromFile(filename, itemNames, quantities, prices);
 
-    // AMMAR - Runs the menu until the user exits.
-    while (true) {                       // Repeats the menu continuously.
-        showMenu();                      // Displays the menu options.
-        int choice = readValidInt(1, 7); // Gets a valid menu choice from 1 to 7.
+	// AMMAR - Runs the menu until the user exits.
+	while (true) {                       // Repeats the menu continuously.
+		showMenu();                      // Displays the menu options.
+		int choice = readValidInt(1, 7); // Gets a valid menu choice from 1 to 7.
 
-        // ERIS - Adds a new inventory item.
-        if (choice == 1) {
-            addItem(itemNames, quantities, prices);
-        }
+		// ERIS - Adds a new inventory item.
+		if (choice == 1) {
+			addItem(itemNames, quantities, prices);
+		}
 
-        // AMMAR - Displays all inventory items.
-        else if (choice == 2) {                              // Checks if the user selected display items.
-            displayItems(itemNames, quantities, prices);     // Calls the displayItems function.
-        }
+		// AMMAR - Displays all inventory items.
+		else if (choice == 2) {                              // Checks if the user selected display items.
+			displayItems(itemNames, quantities, prices);     // Calls the displayItems function.
+		}
 
-        // ROBERT - Searches for an item using linear search.
-        else if (choice == 3) {
-            string target;
+		// ROBERT - Searches for an item using linear search.
+		else if (choice == 3) {
+			string target;
 
-            cout << "Enter item name to search: ";
+			cout << "Enter item name to search: ";
 
-            // AMMAR - Gets and validates the item name.
-            do {
-                if (!getline(cin, target)) {    // Reads the item name and checks if input ended.
-                    break;                      // Stops searching if input ended.
-                }
+			// AMMAR - Gets and validates the item name.
+			do {
+				if (!getline(cin, target)) {    // Reads the item name and checks if input ended.
+					break;                      // Stops searching if input ended.
+				}
 
-                if (target.find_first_not_of(" \t\r\n\v\f") == string::npos) {  // Checks if the name is empty or only spaces.
-                    cout << "Invalid item name!" << endl;                       // Asks the user to enter a valid name.
-                }
+				if (target.find_first_not_of(" \t\r\n\v\f") == string::npos) {  // Checks if the name is empty or only spaces.
+					cout << "Invalid item name!" << endl;                       // Asks the user to enter a valid name.
+				}
 
-            } while (target.find_first_not_of(" \t\r\n\v\f") == string::npos);  // Repeats until a valid name is entered.
+			} while (target.find_first_not_of(" \t\r\n\v\f") == string::npos);  // Repeats until a valid name is entered.
 
-            if (cin) {                                      // Checks if input is still working.
-                int index = findByName(itemNames, target);  // Searches for the item and stores its index.
+			if (cin) {                                      // Checks if input is still working.
+				int index = findByName(itemNames, target);  // Searches for the item and stores its index.
 
-                
-                if (index == -1) {                          // Checks if the item was not found.
-                    cout << "Item not found." << endl;      // Tells the user the item does not exist.
-                }
-                else {
-                    cout << "Item found at index " << index
-                         << " (position " << index + 1 << ")." << endl; // Displays the item's location in the inventory.
-                }
-            }
-        }
 
-        // ERIS - Handles updating items
-        else if (choice == 4) {
-            cout << "1. Update Item\n2. Delete Item\nEnter choice: "; 
-            int action = readValidInt(1, 2); 
+				if (index == -1) {                          // Checks if the item was not found.
+					cout << "Item not found." << endl;      // Tells the user the item does not exist.
+				}
+				else {
+					cout << "Item found at index " << index
+					     << " (position " << index + 1 << ")." << endl; // Displays the item's location in the inventory.
+				}
+			}
+		}
 
-            if (action == 1) {
-                updateItem(itemNames, quantities, prices);
-            }
-            else if (action == 2) {
-                deleteItem(itemNames, quantities, prices);
-            }
-        }
+		// ERIS - Handles updating items
+		else if (choice == 4) {
+			cout << "1. Update Item\n2. Delete Item\nEnter choice: ";
+			int action = readValidInt(1, 2);
 
-        // ROBERT - Sorts inventory using bubble sort.
-        else if (choice == 5) {
-            if (itemNames.empty()) { 
-                cout << "No inventory items." << endl; 
-            }
-            else {
-                cout << "1. Ascending\n2. Descending\nEnter sort order: "; 
-                int order = readValidInt(1, 2);
+			if (action == 1) {
+				updateItem(itemNames, quantities, prices);
+			}
+			else if (action == 2) {
+				deleteItem(itemNames, quantities, prices);
+			}
+		}
 
-                if (order == 1 || order == 2) {
-                    sortByQuantity(itemNames, quantities, prices, order == 1);
-                }
-            }
-        }
+		// ROBERT - Sorts inventory using bubble sort.
+		else if (choice == 5) {
+			if (itemNames.empty()) {
+				cout << "No inventory items." << endl;
+			}
+			else {
+				cout << "1. Ascending\n2. Descending\nEnter sort order: ";
+				int order = readValidInt(1, 2);
 
-        // STEVEN - Displays inventory statistics.
-        else if (choice == 6) {
-            showStatistics(quantities);
-        }
+				if (order == 1 || order == 2) {
+					sortByQuantity(itemNames, quantities, prices, order == 1);
+				}
+			}
+		}
 
-        // STEVEN - Saves inventory before closing.
-        else if (choice == 7 || choice == -1) {
+		// STEVEN - Displays inventory statistics.
+		else if (choice == 6) {
+			showStatistics(quantities);
+		}
 
-            if (saveToFile(filename, itemNames, quantities, prices)) { 
-                return 0;
-            }
+		// STEVEN - Saves inventory before closing.
+		else if (choice == 7 || choice == -1) {
 
-            if (choice == -1) {
-                return 1;
-            }
+			if (saveToFile(filename, itemNames, quantities, prices)) {
+				return 0;
+			}
 
-            cout << "Save failed. Return to the menu to retry." << endl; 
-        }
-    }
+			if (choice == -1) {
+				return 1;
+			}
+
+			cout << "Save failed. Return to the menu to retry." << endl;
+		}
+	}
 }
