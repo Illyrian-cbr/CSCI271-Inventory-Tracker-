@@ -416,7 +416,7 @@ int readValidInt(int min, int max) {
 
 			bool valid = true;                              // Assumes the remaining input is valid.
 
-			for (int i = 0; i < remaining.length(); i++) {  // Checks each leftover character.
+			for (int i = 0; i < static_cast<int>(remaining.length()); i++) {  // Checks each leftover character.
 				if (remaining[i] != ' ' && remaining[i] != '\t' &&
 				        remaining[i] != '\r') {             // Checks for extra characters.
 					valid = false;                          // Marks the input as invalid.
@@ -455,7 +455,7 @@ double readValidPrice() {
 
 			bool valid = true;                                   // Assumes the remaining input is valid.
 
-			for (int i = 0; i < remaining.length(); i++) {       // Checks each leftover character.
+			for (int i = 0; i < static_cast<int>(remaining.length()); i++) {       // Checks each leftover character.
 				if (remaining[i] != ' ' && remaining[i] != '\t' &&
 				        remaining[i] != '\r') {                  // Checks for extra characters.
 					valid = false;                               // Marks the input as invalid.
@@ -488,7 +488,7 @@ void displayItems(const vector<string>& names,
 
 	cout << "\nItem Name\tQuantity\tPrice ($)" << endl; // Prints the column headings.
 
-	for (int i = 0; i < names.size(); i++) { // Goes through every inventory item.
+	for (int i = 0; i < static_cast<int>(names.size()); i++) { // Goes through every inventory item.
 		cout << names[i] << "\t\t"           // Prints the item name.
 		     << qty[i] << "\t\t"             // Prints the item quantity.
 		     << prices[i] << endl;           // Prints the item price.
@@ -521,7 +521,7 @@ void deleteItem(vector<string>& names,
 	}
 
 	// Move the remaining items forward.
-	for (int i = index; i < names.size() - 1; i++) {    // Goes through items after the deleted item.
+	for (int i = index; i < static_cast<int>(names.size()) - 1; i++) {    // Goes through items after the deleted item.
 		names[i] = names[i + 1];                        // Moves the next name forward.
 		qty[i] = qty[i + 1];                            // Moves the next quantity forward.
 		prices[i] = prices[i + 1];                      // Moves the next price forward.
